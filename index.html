@@ -1,116 +1,249 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lunch?</title>
+    <title>What's for Lunch?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playball&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f7f9fa;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            margin: 0;
-            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            /* Blue gradient background fitting for a Stitch theme */
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
         }
-        h1 {
-            font-style: italic;
+
+        /* Animated Stitch Floating Background Elements */
+        .stitch-bg {
+            position: absolute;
             font-size: 3rem;
-            color: #ff4757;
-            margin-bottom: 30px;
+            opacity: 0.15;
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatAround 12s infinite ease-in-out;
+        }
+
+        /* Scattering the icons at different starting points and animation delays */
+        .s1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .s2 { top: 20%; right: 15%; animation-delay: 3s; font-size: 4rem; }
+        .s3 { bottom: 15%; left: 15%; animation-delay: 6s; }
+        .s4 { bottom: 20%; right: 10%; animation-delay: 1s; font-size: 3.5rem; }
+        .s5 { top: 50%; left: 45%; animation-delay: 4s; }
+
+        @keyframes floatAround {
+            0% { transform: translateY(0px) rotate(0deg) scale(1); }
+            50% { transform: translateY(-30px) rotate(15deg) scale(1.1); }
+            100% { transform: translateY(0px) rotate(0deg) scale(1); }
+        }
+
+        h1 {
+            font-family: 'Playball', cursive;
+            font-size: 3.5rem;
+            color: #0056b3;
+            margin-bottom: 40px;
             text-align: center;
             font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
         }
-        .container {
+
+        .options-container {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 25px;
             max-width: 900px;
+            position: relative;
+            z-index: 1;
         }
-        .card {
+
+        .option-card {
             display: flex;
             flex-direction: column;
             align-items: center;
             width: 140px;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: transform 0.2s ease;
         }
-        .card:hover {
-            transform: scale(1.1);
+
+        .option-card:hover {
+            transform: scale(1.08);
         }
-        .circle {
-            width: 110px;
-            height: 110px;
+
+        .circle-photo {
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid white;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
             background-color: #e0e0e0;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
+            font-size: 2.5rem;
         }
-        .label {
-            margin-top: 10px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            color: #333;
+
+        .option-text {
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e272e;
             text-align: center;
+        }
+
+        /* CUSTOM POPUP (MODAL) STYLING */
+        .modal-overlay {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-box {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            max-width: 350px;
+            width: 100%;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2f3542;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .close-btn {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .close-btn:hover {
+            background-color: #003f88;
+        }
+        
+        .close-btn:active {
+            transform: scale(0.95);
         }
     </style>
 </head>
 <body>
 
+    <div class="stitch-bg s1">💙</div>
+    <div class="stitch-bg s2">🌺</div>
+    <div class="stitch-bg s3">✨</div>
+    <div class="stitch-bg s4">👽</div>
+    <div class="stitch-bg s5">🌊</div>
+
     <h1>What's for lunch ?</h1>
 
-    <div class="container">
-        <div class="card" onclick="reply('Subway')">
-            <img class="circle" src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=150">
-            <div class="label">Subway</div>
+    <div class="options-container">
+        <div class="option-card" onclick="openPopup('Subway', false)">
+            <img class="circle-photo" src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=150" alt="Subway">
+            <div class="option-text">Subway</div>
         </div>
 
-        <div class="card" onclick="reply('Wanna be Biriyani (With Pinch of plastic)')">
-            <img class="circle" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=150">
-            <div class="label">Wanna be Biriyani (With Pinch of plastic)</div>
+        <div class="option-card" onclick="openPopup('Wanna be Biriyani (With Pinch of plastic)', false)">
+            <img class="circle-photo" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=150" alt="Biriyani">
+            <div class="option-text">Wanna be Biriyani (With Pinch of plastic)</div>
         </div>
 
-        <div class="card" onclick="reply('Boo burger')">
-            <img class="circle" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=150">
-            <div class="label">Boo burger</div>
+        <div class="option-card" onclick="openPopup('Boo burger', false)">
+            <img class="circle-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=150" alt="Boo burger">
+            <div class="option-text">Boo burger</div>
         </div>
 
-        <div class="card" onclick="reply('Lelas')">
-            <img class="circle" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150">
-            <div class="label">Lelas</div>
+        <div class="option-card" onclick="openPopup('Lelas', false)">
+            <img class="circle-photo" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150" alt="Lelas">
+            <div class="option-text">Lelas</div>
         </div>
 
-        <div class="card" onclick="reply('Frankies')">
-            <img class="circle" src="https://images.unsplash.com/photo-1626700051175-6518c4793f4f?w=150">
-            <div class="label">Frankies</div>
+        <div class="option-card" onclick="openPopup('Frankies', false)">
+            <img class="circle-photo" src="https://images.unsplash.com/photo-1626700051175-6518c4793f4f?w=150" alt="Frankies">
+            <div class="option-text">Frankies</div>
         </div>
 
-        <div class="card" onclick="reply('Pollo Ranch')">
-            <img class="circle" src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=150">
-            <div class="label">Pollo Ranch</div>
+        <div class="option-card" onclick="openPopup('Pollo Ranch', false)">
+            <img class="circle-photo" src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=150" alt="Pollo Ranch">
+            <div class="option-text">Pollo Ranch</div>
         </div>
 
-        <div class="card" onclick="reply('7')">
-            <div class="circle">🤔</div>
-            <div class="label">Something in my Mind 🤔</div>
+        <div class="option-card" onclick="openPopup('Something in my Mind', true)">
+            <div class="circle-photo">🤔</div>
+            <div class="option-text">Something in my Mind 🤔</div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="customPopup">
+        <div class="modal-box">
+            <div class="modal-text" id="popupMessage"></div>
+            <button class="close-btn" onclick="closePopup()">Let's Eat!</button>
         </div>
     </div>
 
     <script>
-        function reply(choice) {
-            if (choice === '7') {
-                alert("Seriously 👀");
+        function openPopup(optionName, isOptionSeven) {
+            const overlay = document.getElementById('customPopup');
+            const messageBox = document.getElementById('popupMessage');
+            
+            if (isOptionSeven) {
+                messageBox.innerHTML = "Seriously 👀";
             } else {
-                alert("less gooo " + choice);
+                messageBox.innerHTML = "less gooo <br><span style='color:#0056b3; font-size:1.6rem;'>" + optionName + "</span>";
+            }
+            
+            overlay.style.display = 'flex';
+        }
+
+        function closePopup() {
+            document.getElementById('customPopup').style.display = 'none';
+        }
+
+        // Closes popup smoothly if they tap outside the alert box
+        window.onclick = function(event) {
+            const overlay = document.getElementById('customPopup');
+            if (event.target === overlay) {
+                overlay.style.display = 'none';
             }
         }
     </script>
