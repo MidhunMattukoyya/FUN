@@ -1,17 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>What's for Lunch?</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playball&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    
+    <title>Lunch?</title>
     <style>
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f9f9f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f9fa;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -19,112 +15,52 @@
             min-height: 100vh;
             margin: 0;
             padding: 20px;
-            box-sizing: border-box;
         }
-
         h1 {
-            font-family: 'Playball', cursive;
-            font-size: 3.5rem;
+            font-style: italic;
+            font-size: 3rem;
             color: #ff4757;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             text-align: center;
             font-weight: bold;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
         }
-
-        .options-container {
+        .container {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 30px;
-            max-width: 1000px;
+            gap: 25px;
+            max-width: 900px;
         }
-
-        .option-card {
+        .card {
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 150px;
+            width: 140px;
             cursor: pointer;
-            transition: transform 0.2s ease;
+            transition: transform 0.2s;
         }
-
-        .option-card:hover {
-            transform: scale(1.08);
+        .card:hover {
+            transform: scale(1.1);
         }
-
-        .circle-photo {
-            width: 120px;
-            height: 120px;
+        .circle {
+            width: 110px;
+            height: 110px;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid #fff;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            background-color: #e0e0e0; /* Placeholder color if image fails */
+            border: 4px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background-color: #e0e0e0;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 2rem;
         }
-
-        .option-text {
-            margin-top: 12px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: #2f3542;
+        .label {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #333;
             text-align: center;
-        }
-
-        /* Modal / Popup Styling */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .modal-content {
-            background-color: white;
-            padding: 30px 40px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            max-width: 400px;
-            animation: popupAnim 0.3s ease;
-        }
-
-        @keyframes popupAnim {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .modal-text {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #2f3542;
-            margin-bottom: 20px;
-        }
-
-        .close-btn {
-            background-color: #ff4757;
-            color: white;
-            border: none;
-            padding: 10px 25px;
-            font-size: 1rem;
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.2s;
-        }
-
-        .close-btn:hover {
-            background-color: #e84118;
         }
     </style>
 </head>
@@ -132,73 +68,49 @@
 
     <h1>What's for lunch ?</h1>
 
-    <div class="options-container">
-        <div class="option-card" onclick="selectOption('Subway', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=150" alt="Subway">
-            <div class="option-text">Subway</div>
+    <div class="container">
+        <div class="card" onclick="reply('Subway')">
+            <img class="circle" src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=150">
+            <div class="label">Subway</div>
         </div>
 
-        <div class="option-card" onclick="selectOption('Wanna be Biriyani (With Pinch of plastic)', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=150" alt="Biriyani">
-            <div class="option-text">Wanna be Biriyani (With Pinch of plastic)</div>
+        <div class="card" onclick="reply('Wanna be Biriyani (With Pinch of plastic)')">
+            <img class="circle" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=150">
+            <div class="label">Wanna be Biriyani (With Pinch of plastic)</div>
         </div>
 
-        <div class="option-card" onclick="selectOption('Boo burger', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=150" alt="Boo burger">
-            <div class="option-text">Boo burger</div>
+        <div class="card" onclick="reply('Boo burger')">
+            <img class="circle" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=150">
+            <div class="label">Boo burger</div>
         </div>
 
-        <div class="option-card" onclick="selectOption('Lelas', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150" alt="Lelas">
-            <div class="option-text">Lelas</div>
+        <div class="card" onclick="reply('Lelas')">
+            <img class="circle" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150">
+            <div class="label">Lelas</div>
         </div>
 
-        <div class="option-card" onclick="selectOption('Frankies', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1626700051175-6518c4793f4f?w=150" alt="Frankies">
-            <div class="option-text">Frankies</div>
+        <div class="card" onclick="reply('Frankies')">
+            <img class="circle" src="https://images.unsplash.com/photo-1626700051175-6518c4793f4f?w=150">
+            <div class="label">Frankies</div>
         </div>
 
-        <div class="option-card" onclick="selectOption('Pollo Ranch', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=150" alt="Pollo Ranch">
-            <div class="option-text">Pollo Ranch</div>
+        <div class="card" onclick="reply('Pollo Ranch')">
+            <img class="circle" src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=150">
+            <div class="label">Pollo Ranch</div>
         </div>
 
-        <div class="option-card" onclick="selectOption('Something in my Mind', true)">
-            <div class="circle-photo">🤔</div>
-            <div class="option-text">Something in my Mind 🤔</div>
-        </div>
-    </div>
-
-    <div class="modal-overlay" id="popupModal">
-        <div class="modal-content">
-            <div class="modal-text" id="modalMessage"></div>
-            <button class="close-btn" onclick="closeModal()">Close</button>
+        <div class="card" onclick="reply('7')">
+            <div class="circle">🤔</div>
+            <div class="label">Something in my Mind 🤔</div>
         </div>
     </div>
 
     <script>
-        function selectOption(optionName, isOptionSeven) {
-            const modal = document.getElementById('popupModal');
-            const messageElement = document.getElementById('modalMessage');
-            
-            if (isOptionSeven) {
-                messageElement.innerHTML = "Seriously 👀";
+        function reply(choice) {
+            if (choice === '7') {
+                alert("Seriously 👀");
             } else {
-                messageElement.innerHTML = "less gooo " + optionName;
-            }
-            
-            modal.style.display = 'flex';
-        }
-
-        function closeModal() {
-            document.getElementById('popupModal').style.display = 'none';
-        }
-
-        // Close modal if user clicks outside the content box
-        window.onclick = function(event) {
-            const modal = document.getElementById('popupModal');
-            if (event.target == modal) {
-                modal.style.display = 'none';
+                alert("less gooo " + choice);
             }
         }
     </script>
