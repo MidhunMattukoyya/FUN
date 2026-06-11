@@ -21,39 +21,40 @@
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
-            /* Blue gradient background fitting for a Stitch theme */
-            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            /* Lighter tropical blue background */
+            background: linear-gradient(135deg, #b3e5fc 0%, #e1f5fe 100%);
         }
 
-        /* Animated Stitch Floating Background Elements */
+        /* Stitch Cartoon Background Elements */
         .stitch-bg {
             position: absolute;
-            font-size: 3rem;
-            opacity: 0.15;
+            width: 70px;
+            height: auto;
+            opacity: 0.25;
             user-select: none;
             pointer-events: none;
             z-index: 0;
-            animation: floatAround 12s infinite ease-in-out;
+            animation: floatAround 10s infinite ease-in-out;
         }
 
-        /* Scattering the icons at different starting points and animation delays */
-        .s1 { top: 10%; left: 10%; animation-delay: 0s; }
-        .s2 { top: 20%; right: 15%; animation-delay: 3s; font-size: 4rem; }
-        .s3 { bottom: 15%; left: 15%; animation-delay: 6s; }
-        .s4 { bottom: 20%; right: 10%; animation-delay: 1s; font-size: 3.5rem; }
-        .s5 { top: 50%; left: 45%; animation-delay: 4s; }
+        /* Scatter the Stitch graphics across the screen with varying animation offsets */
+        .s1 { top: 8%; left: 8%; animation-delay: 0s; }
+        .s2 { top: 15%; right: 12%; animation-delay: 2.5s; width: 85px; }
+        .s3 { bottom: 12%; left: 10%; animation-delay: 5s; }
+        .s4 { bottom: 18%; right: 8%; animation-delay: 1.5s; width: 75px; }
+        .s5 { top: 45%; left: 45%; animation-delay: 3.5s; width: 65px; }
 
         @keyframes floatAround {
             0% { transform: translateY(0px) rotate(0deg) scale(1); }
-            50% { transform: translateY(-30px) rotate(15deg) scale(1.1); }
+            50% { transform: translateY(-25px) rotate(10deg) scale(1.05); }
             100% { transform: translateY(0px) rotate(0deg) scale(1); }
         }
 
         h1 {
             font-family: 'Playball', cursive;
             font-size: 3.5rem;
-            color: #0056b3;
-            margin-bottom: 40px;
+            color: #0277bd;
+            margin-bottom: 35px;
             text-align: center;
             font-weight: bold;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
@@ -61,21 +62,68 @@
             z-index: 1;
         }
 
-        .options-container {
+        /* Main Wrapper Card to keep things structured on mobile */
+        .container {
+            width: 100%;
+            max-width: 500px;
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 25px;
-            max-width: 900px;
+            flex-direction: column;
+            align-items: center;
             position: relative;
             z-index: 1;
+        }
+
+        /* INITIAL TWO OPTIONS PANEL */
+        .initial-options {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .main-btn {
+            background-color: #ffffff;
+            border: 3px solid #0288d1;
+            border-radius: 18px;
+            padding: 20px 15px;
+            width: 45%;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0277bd;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .main-btn:active, .main-btn.active {
+            background-color: #0288d1;
+            color: #ffffff;
+            transform: scale(0.95);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* SUBMENU 1: LUNCH SELECTION GRID (Hidden Initially) */
+        .lunch-menu {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            animation: fadeIn 0.4s ease forwards;
         }
 
         .option-card {
             display: flex;
             flex-direction: column;
             align-items: center;
-            width: 140px;
+            width: 130px;
             cursor: pointer;
             transition: transform 0.2s ease;
         }
@@ -85,8 +133,8 @@
         }
 
         .circle-photo {
-            width: 120px;
-            height: 120px;
+            width: 105px;
+            height: 105px;
             border-radius: 50%;
             object-fit: cover;
             border: 4px solid #fff;
@@ -95,20 +143,64 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
+            font-size: 2.2rem;
         }
 
         .option-text {
-            margin-top: 12px;
+            margin-top: 10px;
             font-weight: 600;
-            font-size: 0.95rem;
-            color: #1e272e;
+            font-size: 0.9rem;
+            color: #1c2331;
             text-align: center;
         }
 
-        /* CUSTOM POPUP (MODAL) STYLING */
+        /* SUBMENU 2: INPUT BOX SECTION (Hidden Initially) */
+        .input-section {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .custom-input {
+            width: 90%;
+            padding: 15px;
+            font-size: 1rem;
+            border: 2px solid #0288d1;
+            border-radius: 12px;
+            outline: none;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .secondary-btn {
+            background-color: #e53935;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 0.95rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(229,57,53,0.3);
+            transition: all 0.2s ease;
+        }
+
+        .secondary-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* CUSTOM POPUP PANEL STYLING */
         .modal-overlay {
-            display: none; /* Hidden by default */
+            display: none;
             position: fixed;
             top: 0;
             left: 0;
@@ -128,7 +220,7 @@
             border-radius: 20px;
             text-align: center;
             box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-            max-width: 350px;
+            max-width: 340px;
             width: 100%;
             animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
@@ -141,87 +233,123 @@
         .modal-text {
             font-size: 1.4rem;
             font-weight: 600;
-            color: #2f3542;
-            margin-bottom: 20px;
+            color: #1e272e;
+            margin-bottom: 25px;
             line-height: 1.4;
         }
 
         .close-btn {
-            background-color: #0056b3;
+            background-color: #0288d1;
             color: white;
             border: none;
-            padding: 10px 30px;
+            padding: 10px 35px;
             font-size: 1rem;
             border-radius: 25px;
             cursor: pointer;
             font-weight: 600;
-            transition: background 0.2s, transform 0.1s;
+            transition: background 0.2s;
         }
 
         .close-btn:hover {
-            background-color: #003f88;
-        }
-        
-        .close-btn:active {
-            transform: scale(0.95);
+            background-color: #01579b;
         }
     </style>
 </head>
 <body>
 
-    <div class="stitch-bg s1">💙</div>
-    <div class="stitch-bg s2">🌺</div>
-    <div class="stitch-bg s3">✨</div>
-    <div class="stitch-bg s4">👽</div>
-    <div class="stitch-bg s5">🌊</div>
+    <img class="stitch-bg s1" src="https://openclipart.org/image/2400px/svg_to_png/313364/alien-blue.png" alt="Stitch">
+    <img class="stitch-bg s2" src="https://openclipart.org/image/2400px/svg_to_png/313364/alien-blue.png" alt="Stitch">
+    <img class="stitch-bg s3" src="https://openclipart.org/image/2400px/svg_to_png/313364/alien-blue.png" alt="Stitch">
+    <img class="stitch-bg s4" src="https://openclipart.org/image/2400px/svg_to_png/313364/alien-blue.png" alt="Stitch">
+    <img class="stitch-bg s5" src="https://openclipart.org/image/2400px/svg_to_png/313364/alien-blue.png" alt="Stitch">
 
     <h1>What's for lunch ?</h1>
 
-    <div class="options-container">
-        <div class="option-card" onclick="openPopup('Subway', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=150" alt="Subway">
-            <div class="option-text">Subway</div>
+    <div class="container">
+        
+        <div class="initial-options">
+            <button class="main-btn" id="btn1" onclick="showSection('lunch')">
+                <span>Lemme choose</span>
+                <span style="font-size: 1.4rem;">🥪</span>
+            </button>
+            <button class="main-btn" id="btn2" onclick="showSection('input')">
+                <span>I got something on my mind 😈</span>
+            </button>
         </div>
 
-        <div class="option-card" onclick="openPopup('Wanna be Biriyani (With Pinch of plastic)', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=150" alt="Biriyani">
-            <div class="option-text">Wanna be Biriyani (With Pinch of plastic)</div>
+        <div class="lunch-menu" id="lunchMenuSection">
+            <div class="option-card" onclick="openPopup('Subway', false)">
+                <img class="circle-photo" src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=150" alt="Subway">
+                <div class="option-text">Subway</div>
+            </div>
+
+            <div class="option-card" onclick="openPopup('Wanna be Biriyani (With Pinch of plastic)', false)">
+                <img class="circle-photo" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=150" alt="Biriyani">
+                <div class="option-text">Wanna be Biriyani (With Pinch of plastic)</div>
+            </div>
+
+            <div class="option-card" onclick="openPopup('Boo burger', false)">
+                <img class="circle-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=150" alt="Boo burger">
+                <div class="option-text">Boo burger</div>
+            </div>
+
+            <div class="option-card" onclick="openPopup('Lelas', false)">
+                <img class="circle-photo" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150" alt="Lelas">
+                <div class="option-text">Lelas</div>
+            </div>
+
+            <div class="option-card" onclick="openPopup('Frankies', false)">
+                <img class="circle-photo" src="https://images.unsplash.com/photo-1626700051175-6518c4793f4f?w=150" alt="Frankies">
+                <div class="option-text">Frankies</div>
+            </div>
+
+            <div class="option-card" onclick="openPopup('Pollo Ranch', false)">
+                <img class="circle-photo" src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=150" alt="Pollo Ranch">
+                <div class="option-text">Pollo Ranch</div>
+            </div>
+
+            <div class="option-card" onclick="openPopup('Something in my Mind', true)">
+                <div class="circle-photo">🤔</div>
+                <div class="option-text">Something in my Mind 🤔</div>
+            </div>
         </div>
 
-        <div class="option-card" onclick="openPopup('Boo burger', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=150" alt="Boo burger">
-            <div class="option-text">Boo burger</div>
+        <div class="input-section" id="textInputSection">
+            <input type="text" class="custom-input" placeholder="Type what's in your head...">
+            <button class="secondary-btn" onclick="triggerSecretPopup()">Not gonna say it.</button>
         </div>
 
-        <div class="option-card" onclick="openPopup('Lelas', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=150" alt="Lelas">
-            <div class="option-text">Lelas</div>
-        </div>
-
-        <div class="option-card" onclick="openPopup('Frankies', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1626700051175-6518c4793f4f?w=150" alt="Frankies">
-            <div class="option-text">Frankies</div>
-        </div>
-
-        <div class="option-card" onclick="openPopup('Pollo Ranch', false)">
-            <img class="circle-photo" src="https://images.unsplash.com/photo-1610057099431-d73a1c9d2f2f?w=150" alt="Pollo Ranch">
-            <div class="option-text">Pollo Ranch</div>
-        </div>
-
-        <div class="option-card" onclick="openPopup('Something in my Mind', true)">
-            <div class="circle-photo">🤔</div>
-            <div class="option-text">Something in my Mind 🤔</div>
-        </div>
     </div>
 
     <div class="modal-overlay" id="customPopup">
         <div class="modal-box">
             <div class="modal-text" id="popupMessage"></div>
-            <button class="close-btn" onclick="closePopup()">Let's Eat!</button>
+            <button class="close-btn" onclick="closePopup()">OK</button>
         </div>
     </div>
 
     <script>
+        // Manages which layout elements are active based on Initial Tier buttons
+        function showSection(type) {
+            const lunchSection = document.getElementById('lunchMenuSection');
+            const inputSection = document.getElementById('textInputSection');
+            const btn1 = document.getElementById('btn1');
+            const btn2 = document.getElementById('btn2');
+
+            if (type === 'lunch') {
+                inputSection.style.display = 'none';
+                lunchSection.style.display = 'flex';
+                btn1.classList.add('active');
+                btn2.classList.remove('active');
+            } else if (type === 'input') {
+                lunchSection.style.display = 'none';
+                inputSection.style.display = 'flex';
+                btn2.classList.add('active');
+                btn1.classList.remove('active');
+            }
+        }
+
+        // Handles standard selection popups from the grid list
         function openPopup(optionName, isOptionSeven) {
             const overlay = document.getElementById('customPopup');
             const messageBox = document.getElementById('popupMessage');
@@ -229,9 +357,16 @@
             if (isOptionSeven) {
                 messageBox.innerHTML = "Seriously 👀";
             } else {
-                messageBox.innerHTML = "less gooo <br><span style='color:#0056b3; font-size:1.6rem;'>" + optionName + "</span>";
+                messageBox.innerHTML = "less gooo <br><span style='color:#0288d1; font-size:1.5rem;'>" + optionName + "</span>";
             }
-            
+            overlay.style.display = 'flex';
+        }
+
+        // Handles conditional popup triggered by 'Not gonna say it.' button
+        function triggerSecretPopup() {
+            const overlay = document.getElementById('customPopup');
+            const messageBox = document.getElementById('popupMessage');
+            messageBox.innerHTML = "Yo! Seriously 👀";
             overlay.style.display = 'flex';
         }
 
@@ -239,7 +374,7 @@
             document.getElementById('customPopup').style.display = 'none';
         }
 
-        // Closes popup smoothly if they tap outside the alert box
+        // Closes panel cleanly if clicking backdrop background area
         window.onclick = function(event) {
             const overlay = document.getElementById('customPopup');
             if (event.target === overlay) {
